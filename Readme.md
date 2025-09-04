@@ -25,7 +25,7 @@ npm install
 npm start
 
 
-3. Open client at http://localhost:3000, backend runs on http://localhost:8000
+3. Open client at http://localhost:3000, server runs on http://localhost:8000
 
 ## Architecture
 
