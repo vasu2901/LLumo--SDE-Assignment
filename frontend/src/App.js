@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import io from 'socket.io-client';
 
-const socket = io('https://llumo-assignment.onrender.com');
+const socket = io(`${process.env.REACT_APP_API_URL}`);
 
 function useLocalStorage(key, initial) {
   const [val, setVal] = useState(() => {
@@ -9,6 +9,7 @@ function useLocalStorage(key, initial) {
     return stored ? JSON.parse(stored) : initial;
   });
   useEffect(() => {
+    console.log(process.env.REACT_APP_API_URL)
     localStorage.setItem(key, JSON.stringify(val));
   }, [key, val]);
   return [val, setVal];
